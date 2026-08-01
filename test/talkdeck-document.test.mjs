@@ -45,6 +45,20 @@ test("TALKDECK-1 解析为连续语义区段", () => {
   ]);
 });
 
+test("单一完整表达任务不被强制拆成两段", () => {
+  const result = parseTalkDeckDocument(`# TalkDeck 结构化口播稿
+
+格式：TALKDECK-1
+
+## 01｜给出结论
+
+先完成最重要的一件事。 //`);
+
+  assert.equal(result.ok, true);
+  assert.equal(result.sections.length, 1);
+  assert.equal(result.sections[0].label, "给出结论");
+});
+
 for (const [name, document, message] of [
   [
     "编号必须从 01 开始",

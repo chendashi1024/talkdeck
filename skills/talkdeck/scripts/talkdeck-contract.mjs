@@ -85,7 +85,7 @@ export function parseTalkDeckDocument(input) {
   }
 
   const sectionMatches = [...text.matchAll(SECTION_PATTERN)];
-  if (sectionMatches.length < 2) return failure("TALKDECK-1 至少需要两个完整语义区段。");
+  if (sectionMatches.length < 1) return failure("TALKDECK-1 至少需要一个完整语义区段。");
   if (headings.length !== sectionMatches.length + 1) {
     return failure("TALKDECK-1 不允许 [断录]、PAGE、代码围栏、HTML 或额外标题。");
   }
