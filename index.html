@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="TalkDeck：把语义结构和原始口播稿左右对应，连续滚动完成录制。" />
+    <title>TalkDeck 结构化口播台</title>
+  </head>
+  <body>
+    <main class="app" id="app">
+      <header class="topbar">
+        <div class="brand">
+          <strong>TalkDeck</strong>
+          <span>结构化口播台</span>
+        </div>
+        <div class="document-status" aria-live="polite">
+          <span class="status-dot"></span>
+          <span id="parseStatus">等待 talkdeck.md</span>
+        </div>
+        <div class="actions">
+          <input class="file-input" id="fileInput" type="file" accept=".md,text/markdown,text/plain" />
+          <button id="fileButton">导入 talkdeck.md</button>
+          <button class="primary" id="startButton">开始口播</button>
+        </div>
+      </header>
+
+      <section class="usage-note" id="usageNote">
+        <span class="usage-kicker">使用前提</span>
+        <span>请先使用 <code>$talkdeck</code> 将完整口播稿转换为 <code>talkdeck.md</code>，再导入这里。</span>
+        <button class="text-button" id="dismissNote" aria-label="关闭说明">知道了</button>
+      </section>
+
+      <section class="stage" id="stage">
+        <div class="column-head" aria-hidden="true">
+          <div>结构</div>
+          <div>原稿</div>
+        </div>
+        <div class="talkdeck-scroll" id="talkdeckScroll" tabindex="0">
+          <div class="talkdeck-document" id="talkdeckDocument"></div>
+          <div class="empty-state" id="emptyState">
+            <span class="empty-number">01</span>
+            <h1>先生成，再导入</h1>
+            <p id="emptyMessage">请先使用 $talkdeck 生成 talkdeck.md，再导入本网站。</p>
+            <button class="primary" id="emptyImportButton">选择 talkdeck.md</button>
+          </div>
+        </div>
+        <footer class="stage-foot">
+          <span id="progressText">0 / 0</span>
+          <span>滚轮 / ↑ ↓ 连续浏览 · F 全屏 · R 回到开头</span>
+        </footer>
+      </section>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

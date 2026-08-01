@@ -1,0 +1,1 @@
+../skills/talkdeck/scripts/talkdeck-contract.mjs

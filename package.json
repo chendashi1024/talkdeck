@@ -1,0 +1,15 @@
+{
+  "name": "talkdeck",
+  "version": "0.2.0",
+  "private": true,
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "node --test",
+    "check": "node --check src/main.js && node --check src/talkdeck-document.mjs && node --check src/talkdeck-view.mjs && node --check src/prompt-annotations.mjs && node --check tools/validate-talkdeck.js"
+  },
+  "devDependencies": {
+    "vite": "^8.0.16"
+  }
+}
