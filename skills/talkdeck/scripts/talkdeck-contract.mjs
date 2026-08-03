@@ -102,8 +102,8 @@ export function parseTalkDeckDocument(input) {
     const expected = index + 1;
     if (Number(match[1]) !== expected) return failure("结构编号必须从 01 开始并连续递增。");
     const label = match[2].trim();
-    if (countCharacters(label) < 1 || countCharacters(label) > 10) {
-      return failure("结构标签必须为 1–10 个字符。");
+    if (countCharacters(label) < 1 || countCharacters(label) > 32) {
+      return failure("结构标签必须为 1–32 个字符。");
     }
     if (/\s|[｜#*`\[\]{}<>]/.test(label)) {
       return failure("结构标签不能包含空白、Markdown 或节奏标记。");

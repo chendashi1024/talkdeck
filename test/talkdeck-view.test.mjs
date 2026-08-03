@@ -4,7 +4,12 @@ import test from "node:test";
 import {
   INVALID_INPUT_MESSAGE,
   buildTalkDeckRows,
+  normalizeStructureLabel,
 } from "../src/talkdeck-view.mjs";
+
+test("网站统一显示顿号并兼容旧版中点", () => {
+  assert.equal(normalizeStructureLabel("任务进度·最后一条"), "任务进度、最后一条");
+});
 
 test("连续视图一次返回全部语义块，不产生分页状态", () => {
   const rows = buildTalkDeckRows([

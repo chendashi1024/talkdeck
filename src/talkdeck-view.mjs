@@ -2,6 +2,10 @@ import { formatPauseCue, tokenizePromptLine } from "./prompt-annotations.mjs";
 
 export const INVALID_INPUT_MESSAGE = "请先使用 $talkdeck 生成 talkdeck.md，再导入本网站。";
 
+export function normalizeStructureLabel(label) {
+  return String(label).replace(/·/g, "、");
+}
+
 export function buildTalkDeckRows(sections) {
   return sections.map((section, index) => {
     const number = String(section.number || section.index || index + 1).padStart(2, "0");
@@ -66,7 +70,7 @@ export function renderTalkDeckRows(container, sections, documentRef = document) 
     number.textContent = row.number;
     const label = documentRef.createElement("h2");
     label.className = "structure-label";
-    label.textContent = row.label;
+    label.textContent = normalizeStructureLabel(row.label);
     structureInner.append(number, label);
     structure.appendChild(structureInner);
 
