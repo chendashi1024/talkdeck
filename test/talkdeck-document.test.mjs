@@ -15,18 +15,18 @@ const VALID_DOCUMENT = `# TalkDeck 结构化口播稿
 
 格式：TALKDECK-1
 
-## 01｜承认原来问题
+## 01｜承认自己太装，建立反思起点
 
 〔慢〕我之前有点**太装了**。 ↘ //
 
-## 02｜说清具体表现
+## 02｜对比机位变化，说明念稿感仍在
 
 稿子挪到了镜头上方， / 但我还是在逐字念。 //
 `;
 
-test("内容提示允许用顿号串联最多 32 个字符的记忆锚点", () => {
-  const label = "任务进度、最后一条、继续发布、前后数据、完整公布";
-  const result = parseTalkDeckDocument(VALID_DOCUMENT.replace("承认原来问题", label));
+test("段落任务提示允许在 32 个字符内写明任务和对象", () => {
+  const label = "回到八年程序员经历，说明为何不想回去";
+  const result = parseTalkDeckDocument(VALID_DOCUMENT.replace("承认自己太装，建立反思起点", label));
 
   assert.equal(result.ok, true);
   assert.equal(result.sections[0].label, label);
@@ -41,13 +41,13 @@ test("TALKDECK-1 解析为连续语义区段", () => {
     {
       index: 1,
       number: "01",
-      label: "承认原来问题",
+      label: "承认自己太装，建立反思起点",
       body: "〔慢〕我之前有点**太装了**。 ↘ //",
     },
     {
       index: 2,
       number: "02",
-      label: "说清具体表现",
+      label: "对比机位变化，说明念稿感仍在",
       body: "稿子挪到了镜头上方， / 但我还是在逐字念。 //",
     },
   ]);
@@ -80,7 +80,7 @@ for (const [name, document, message] of [
   ],
   [
     "结构标签最多三十二个字符",
-    VALID_DOCUMENT.replace("承认原来问题", "一二三四五六七八九十一二三四五六七八九十一二三四五六七八九十一二三"),
+    VALID_DOCUMENT.replace("承认自己太装，建立反思起点", "一二三四五六七八九十一二三四五六七八九十一二三四五六七八九十一二三"),
     "结构标签必须为 1–32 个字符。",
   ],
   [

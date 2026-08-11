@@ -7,15 +7,17 @@ const segmentation = readFileSync(new URL("../skills/talkdeck/references/semanti
 const metadata = readFileSync(new URL("../skills/talkdeck/agents/openai.yaml", import.meta.url), "utf8");
 const readme = readFileSync(new URL("../README.md", import.meta.url), "utf8");
 
-test("TalkDeck 对十几二十字短块执行合并优先检查", () => {
-  assert.match(skill, /完成初切后做一次短块回退检查/);
-  assert.match(segmentation, /## 短块回退检查/);
-  assert.match(segmentation, /只有它属于独立核心判断或真实阶段转折/);
-  assert.match(segmentation, /每个记忆单元对应一个提示词/);
-  assert.match(segmentation, /5–6 个记忆单元/);
-  assert.match(segmentation, /顿号 `、`/);
+test("TalkDeck 左侧使用段落任务卡而不是关键词记忆卡", () => {
+  assert.match(skill, /结构驱动/);
+  assert.match(skill, /段落任务提示/);
+  assert.match(skill, /表达动作.*内容对象/);
+  assert.match(segmentation, /## 段落任务提示/);
+  assert.match(segmentation, /这一段要把什么说清楚/);
+  assert.match(segmentation, /短块.*不能仅因字数少而合并/);
   assert.match(skill, /1–32 字/);
-  assert.match(metadata, /内容提示驱动/);
-  assert.match(readme, /粗粒度语义块/);
-  assert.doesNotMatch(readme, /动作型结构标签/);
+  assert.match(metadata, /段落任务驱动/);
+  assert.match(readme, /段落任务卡/);
+  assert.doesNotMatch(skill, /通常 3–6 个/);
+  assert.doesNotMatch(segmentation, /通常使用 3–6 项/);
+  assert.doesNotMatch(readme, /通常 3–6 个提示词/);
 });

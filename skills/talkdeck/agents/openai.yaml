@@ -1,4 +1,4 @@
 interface:
   display_name: "TalkDeck 结构化口播"
-  short_description: "把完整中文口播稿转换为内容提示驱动、可直接录制的标准稿件"
+  short_description: "把完整中文口播稿转换为段落任务驱动、可直接录制的标准稿件"
   default_prompt: "使用 $talkdeck 将这篇完整口播稿转换为可导入 TalkDeck 的结构化口播稿。"

@@ -13,27 +13,27 @@ test("网站统一显示顿号并兼容旧版中点", () => {
 
 test("连续视图一次返回全部语义块，不产生分页状态", () => {
   const rows = buildTalkDeckRows([
-    { index: 1, label: "先承认问题", body: "〔慢〕我之前有点太装了。 //" },
-    { index: 2, label: "解释根因", body: "因为我总想证明自己是对的。 /" },
-    { index: 3, label: "给出改变", body: "现在我更愿意先把话说清楚。 ↘" },
+    { index: 1, label: "承认太装，建立反思起点", body: "〔慢〕我之前有点太装了。 //" },
+    { index: 2, label: "解释证明执念如何造成问题", body: "因为我总想证明自己是对的。 /" },
+    { index: 3, label: "用先把话说清楚给出改变方向", body: "现在我更愿意先把话说清楚。 ↘" },
   ]);
 
   assert.deepEqual(rows, [
     {
       number: "01",
-      label: "先承认问题",
+      label: "承认太装，建立反思起点",
       body: "〔慢〕我之前有点太装了。 //",
       anchor: "section-01",
     },
     {
       number: "02",
-      label: "解释根因",
+      label: "解释证明执念如何造成问题",
       body: "因为我总想证明自己是对的。 /",
       anchor: "section-02",
     },
     {
       number: "03",
-      label: "给出改变",
+      label: "用先把话说清楚给出改变方向",
       body: "现在我更愿意先把话说清楚。 ↘",
       anchor: "section-03",
     },
